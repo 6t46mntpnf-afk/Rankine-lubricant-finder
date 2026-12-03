@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="genesis">
+<html lang="en" data-skin="genesis" data-home="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -139,6 +139,40 @@ details[open] .chev{transform:rotate(180deg)}
 .start h2{color:#472d3e}
 .sp .glogo{height:34px;margin-top:6px;opacity:0;animation:fade .7s ease 2s forwards}
 .hint{margin:28px 8px;text-align:center;color:var(--mute);font-size:16px}
+
+.top{display:contents}
+.homehint{display:none}
+body.home .top{display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;background:radial-gradient(120% 120% at 100% 0,var(--top2) 0,var(--top) 70%);position:relative;overflow:hidden;padding-bottom:8vh;box-sizing:border-box}
+body.home header{background:none;position:static;overflow:visible}
+body.home .turb{top:9%;width:max(900px,150%);height:300px;opacity:.13}
+body.home .hero2{padding-bottom:26px;gap:14px}
+body.home .hero2 .glogo{height:40px}
+body.home .hero2 h1{font-size:clamp(36px,10vw,64px)}
+body.home .hero2 p{font-size:16px}
+body.home .bar{position:static;background:none;box-shadow:none;border:0;padding-top:0}
+body.home #q{height:64px;font-size:20px;box-shadow:0 10px 30px rgba(71,45,62,.25)}
+body.home .homehint{display:block;margin:20px 0 0;text-align:center;color:#fff;font-weight:700;font-size:16px}
+body.home main,body.home footer{display:none}
+
+.burst{display:none}
+/* home option A: orange band on top, search card on the edge */
+html[data-home=band] body.home .top{background:var(--bg);justify-content:flex-start;padding-bottom:0;--segbg:#eadfd6;--segink:#472d3e;--segon:#472d3e;--segonink:#fff}
+html[data-home=band] body.home header{background:radial-gradient(120% 140% at 100% 0,var(--top2) 0,var(--top) 70%);min-height:52svh;display:flex;align-items:flex-end;padding-bottom:56px;overflow:hidden;position:relative}
+html[data-home=band] body.home .bar{margin-top:-32px;position:relative}
+html[data-home=band] body.home .homehint{color:var(--mute)}
+/* option B: light page, orange accents */
+html[data-home=light] body.home .top,html[data-home=burst] body.home .top{--topink:#472d3e;--topsub:#6b5a64;--segbg:#eadfd6;--segink:#472d3e;--segon:#472d3e;--segonink:#fff;--qline:#ff5800}
+html[data-home=light] body.home .top{background:var(--bg)}
+html[data-home=light] body.home .glogo path,html[data-home=burst] body.home .glogo path{fill:#ff5800}
+html[data-home=light] body.home .turb rect{fill:#ff5800;stroke:#ff5800}
+html[data-home=light] body.home .turb path{fill:none;stroke:#ff5800}
+html[data-home=light] body.home .turb{opacity:.13;top:5%;width:920px;height:276px}
+html[data-home=light] body.home .homehint,html[data-home=burst] body.home .homehint{color:var(--mute)}
+/* option C: white page, big orange sunburst corner */
+html[data-home=burst] body.home .top{background:#fff}
+html[data-home=burst] body.home .turb{display:none}
+html[data-home=burst] body.home .burst{display:block;position:absolute;left:0;bottom:0;width:min(92vw,620px);height:auto;pointer-events:none}
+html[data-home=burst] body.home .top{justify-content:flex-start;padding-top:9vh}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 @media (max-width:640px){
  .art{width:300px;opacity:.12}
@@ -174,6 +208,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
   </div>
 </div>
 
+<div class="top">
+<svg class="burst" viewBox="0 0 807.87 555.08" aria-hidden="true"><polygon fill="#ff5800" points="0 555.08 690.27 555.08 404.51 419.56 807.87 222.31 279.16 326.11 383.09 111.38 138.12 237.15 0 0 0 555.08"/></svg>
 <header>
   <svg class="turb" aria-hidden="true" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke="#ffffff" viewBox="0 0 1000 300"><rect x="10" y="143" width="980" height="14" rx="7"/><rect x="22" y="116" width="36" height="68" rx="6"/><rect x="942" y="116" width="36" height="68" rx="6"/><rect x="110.0" y="123.0" width="7" height="54.0" rx="2"/><rect x="127.5" y="120.6" width="7" height="58.8" rx="2"/><rect x="145.0" y="118.2" width="7" height="63.5" rx="2"/><rect x="162.5" y="115.9" width="7" height="68.2" rx="2"/><rect x="180.0" y="113.5" width="7" height="73.0" rx="2"/><rect x="197.5" y="111.1" width="7" height="77.8" rx="2"/><rect x="215.0" y="108.8" width="7" height="82.5" rx="2"/><rect x="232.5" y="106.4" width="7" height="87.2" rx="2"/><rect x="250.0" y="104.0" width="7" height="92.0" rx="2"/><rect x="262" y="128" width="40" height="44" rx="8"/><rect x="315.0" y="105.0" width="7" height="90.0" rx="2"/><rect x="334.4" y="101.2" width="7" height="97.5" rx="2"/><rect x="353.8" y="97.5" width="7" height="105.0" rx="2"/><rect x="373.1" y="93.8" width="7" height="112.5" rx="2"/><rect x="392.5" y="90.0" width="7" height="120.0" rx="2"/><rect x="411.9" y="86.2" width="7" height="127.5" rx="2"/><rect x="431.2" y="82.5" width="7" height="135.0" rx="2"/><rect x="450.6" y="78.8" width="7" height="142.5" rx="2"/><rect x="470.0" y="75.0" width="7" height="150.0" rx="2"/><rect x="482" y="126" width="40" height="48" rx="8"/><rect x="535.0" y="25.0" width="7" height="250.0" rx="2"/><rect x="556.7" y="33.3" width="7" height="233.3" rx="2"/><rect x="578.3" y="41.7" width="7" height="216.7" rx="2"/><rect x="600.0" y="50.0" width="7" height="200.0" rx="2"/><rect x="621.7" y="58.3" width="7" height="183.3" rx="2"/><rect x="643.3" y="66.7" width="7" height="166.7" rx="2"/><rect x="665.0" y="75.0" width="7" height="150.0" rx="2"/><rect x="672" y="120" width="26" height="60" rx="6"/><rect x="705.0" y="75.0" width="7" height="150.0" rx="2"/><rect x="726.7" y="66.7" width="7" height="166.7" rx="2"/><rect x="748.3" y="58.3" width="7" height="183.3" rx="2"/><rect x="770.0" y="50.0" width="7" height="200.0" rx="2"/><rect x="791.7" y="41.7" width="7" height="216.7" rx="2"/><rect x="813.3" y="33.3" width="7" height="233.3" rx="2"/><rect x="835.0" y="25.0" width="7" height="250.0" rx="2"/><rect x="850" y="128" width="60" height="44" rx="8"/><path d="M95 100 Q180 70 260 82 L260 218 Q180 230 95 200 Z M305 70 Q390 50 478 58 L478 242 Q390 250 305 230 Z M525 40 Q600 8 685 14 Q770 8 845 40 L845 260 Q770 292 685 286 Q600 292 525 260 Z" fill="none" stroke-width="3"/></svg>
   <div class="wrap hero2">
@@ -188,7 +224,10 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
     <input id="q" type="search" placeholder="Search, e.g. seal oil pump" autocomplete="off" aria-label="Search">
   </div>
   <div class="seg" role="group" aria-label="Search by"><button id="mEq" aria-pressed="true">Assets</button><button id="mLu" aria-pressed="false">Lubricants</button></div>
+
+  <p class="homehint">Search by asset, component, lubricant or stock code.</p>
 </div></div>
+</div>
 <main class="wrap"><div class="msg" id="msg"></div><div id="out"></div></main>
 <footer id="foot"></footer>
 <div id="toast" role="status"></div>
@@ -260,6 +299,8 @@ function startScreen(){
 let lim=20,mode='eq';
 function run(){
   const raw=$('#q').value;
+  const home=mode=='eq'&&!raw.trim();
+  if(home!==document.body.classList.contains('home')){document.body.classList.toggle('home',home);scrollTo(0,0)}
   if(mode=='lu'){runLubes(raw);return}
   if(!raw.trim()){startScreen();return}
   const r=find(raw);
