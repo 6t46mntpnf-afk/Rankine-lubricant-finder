@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="white">
+<html lang="en" data-skin="genesis">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ff5800">
 <title>Rankine Asset Lubricant Finder</title>
 <style>
 /* VOICE: professional plant tool — calm, confident, fast to read on a phone
@@ -15,13 +15,14 @@
 --hd:#121820;--hd2:#1d2730;--gold:#f0a81a;--bg:#eef1f4;--card:#fff;--ink:#101820;--mute:#5d6975;--line:#dfe4e9;--soft:#f5f7f9;--hl:#ffe08a;--shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.06);
 --grease:#e09f00;--gear:#c7461a;--circ:#2470d6;--insul:#0d9aa6;--engine:#83603c;--open:#3a4148;--other:#8b95a0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Inter Tight",Inter,"Segoe UI",system-ui,sans-serif;margin:0;line-height:1.12;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,"Helvetica Neue",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Arial,"Helvetica Neue",sans-serif;margin:0;line-height:1.12;text-wrap:balance}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
 
 /* opening splash */
 html{--top:#f4f6f8;--top2:#e3e9ee;--topink:#101820;--topsub:#55616d;--art:#101820;--artop:.07;--bar:#f4f6f8;--barline:#d5dce2;--qline:#cdd5dc;--segbg:#e2e7ec;--segink:#4a5662;--segon:#fff;--segonink:#101820;--badge:#2b3640;--badgeink:#fff;--binlbl:#f0c15a;--drop0:#e3e9ee}
 html[data-skin=slate]{--top:#34506b;--top2:#41637f;--topink:#fff;--topsub:#cfdbe6;--art:#fff;--artop:.12;--bar:#34506b;--barline:#34506b;--qline:transparent;--segbg:#2a4257;--segink:#cfdbe6;--segon:#fff;--segonink:#1d2f40;--badge:#34506b;--badgeink:#fff;--binlbl:#ffd57a;--drop0:#2a4257}
+html[data-skin=genesis]{--top:#ff5800;--top2:#ff6a1a;--topink:#fff;--topsub:#fff;--art:#fff;--artop:.16;--bar:#ff5800;--barline:#ff5800;--qline:transparent;--segbg:rgba(71,45,62,.42);--segink:#fff;--segon:#fff;--segonink:#472d3e;--badge:#472d3e;--badgeink:#fff;--binlbl:#fefac0;--drop0:rgba(255,255,255,.22);--gold:#ff5800;--bg:#fbf5ef;--hl:#fefac0;--ink:#2a1d26;--mute:#6b5a64}
 html[data-skin=white]{--top:#fff;--top2:#fff;--topink:#101820;--topsub:#55616d;--art:#f0a81a;--artop:.18;--bar:#fff;--barline:#f0a81a;--qline:#cdd5dc;--segbg:#f1f3f5;--segink:#4a5662;--segon:#f0a81a;--segonink:#101820;--badge:#101820;--badgeink:#fff;--binlbl:#f0c15a;--drop0:#f1f3f5}
 #splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 40%,var(--top2) 0,var(--top) 70%);color:var(--topink);cursor:pointer;transition:opacity .45s ease,visibility .45s}
 #splash.gone{opacity:0;visibility:hidden}
@@ -31,7 +32,7 @@ html[data-skin=white]{--top:#fff;--top2:#fff;--topink:#101820;--topsub:#55616d;-
 .drop .lvl{transform:translateY(100%);animation:fill 1.05s cubic-bezier(.3,.7,.2,1) .15s forwards}
 .drop .wave{animation:wave 1.2s linear infinite}
 .drop .shine{opacity:0;animation:fade .4s ease .9s forwards}
-.sp h1{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-.01em;opacity:0;transform:translateY(8px);animation:rise .5s ease .55s forwards}
+.sp h1{font-size:clamp(32px,9vw,48px);opacity:0;transform:translateY(8px);animation:rise .5s ease .55s forwards}
 .sp p{margin:-12px 0 0;color:var(--topsub);font-size:14px;opacity:0;animation:fade .5s ease .8s forwards}
 @keyframes fill{to{transform:translateY(0)}}
 @keyframes wave{to{transform:translateX(-60px)}}
@@ -129,6 +130,14 @@ details[open] .chev{transform:rotate(180deg)}
 .nostk{font-size:13px;color:var(--mute);margin-top:6px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#121820;color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
+.brandcaps{font-family:"Aptos Black","Arial Black",Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+.glogo{height:30px;width:auto;display:block}
+.turb{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:max(760px,110%);height:200px;opacity:.16;pointer-events:none}
+.hero2{position:relative;padding-top:18px;padding-bottom:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.hero2 h1{font-size:clamp(28px,6.4vw,44px)}
+.hero2 p{margin:0;font-weight:700;font-size:15px}
+.start h2{color:#472d3e}
+.sp .glogo{height:34px;margin-top:6px;opacity:0;animation:fade .5s ease .9s forwards}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 @media (max-width:640px){
  .art{width:300px;opacity:.12}
@@ -148,37 +157,28 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
     <svg class="drop" viewBox="0 0 120 150" aria-hidden="true">
       <defs>
         <clipPath id="dc"><path d="M60 6C86 42 106 70 106 96a46 46 0 0 1-92 0C14 70 34 42 60 6z"/></clipPath>
-        <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset=".55" stop-color="#f0a81a"/><stop offset="1" stop-color="#b87400"/></linearGradient>
+        <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fefac0"/></linearGradient>
       </defs>
-      <path d="M60 6C86 42 106 70 106 96a46 46 0 0 1-92 0C14 70 34 42 60 6z" class="shell" stroke="#f0a81a" stroke-width="4"/>
+      <path d="M60 6C86 42 106 70 106 96a46 46 0 0 1-92 0C14 70 34 42 60 6z" class="shell" stroke="#ffffff" stroke-width="4"/>
       <g clip-path="url(#dc)">
         <g class="lvl">
           <path class="wave" d="M-20 44q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0V160H-20z" fill="url(#oil)"/>
         </g>
       </g>
-      <path class="shine" d="M38 92a24 24 0 0 0 20 26" stroke="#fff8e6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+      <path class="shine" d="M38 92a24 24 0 0 0 20 26" stroke="#ff5800" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
     </svg>
-    <h1>Rankine Asset Lubricant Finder</h1>
-    <p>Right lubricant · right method · right asset</p>
+    <h1 class="brandcaps">Asset Lubricant<br>Finder</h1>
+    <p>Rankine units · Huntly Power Station</p>
+    <svg class="glogo" role="img" aria-label="Genesis" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841.89 198.43"><path fill="#ffffff" d="M362.47,86.18c-22.93,0-41.52,18.59-41.52,41.52s18.59,41.52,41.52,41.52c14.34,0,27.06-6.59,35-16.77l-16.14-11.41c-4.19,5.91-11.07,9.77-18.87,9.77-9.88,0-18.31-6.21-21.61-14.93h60.29c.5-2.64.77-5.38.77-8.18,0-22.93-17.66-41.52-39.44-41.52ZM340.75,119.52c3.08-8.72,11-14.93,20.88-14.93s17.68,6.21,20.47,14.93h-41.36ZM285.82,86.18c-11.17,0-19.17,6.04-23.4,11.78l-4.26-9.55h-18.72v78.57h22.98v-45.32c0-9.66,6.64-15.1,14.03-15.1,8.61,0,13.14,6.34,13.14,15.1v45.32h22.96v-51.51c0-17.36-10.57-29.29-26.73-29.29ZM191.61,86.18c-22.93,0-41.52,18.59-41.52,41.52s18.59,41.52,41.52,41.52c14.34,0,27.06-6.59,35-16.77l-16.14-11.41c-4.19,5.91-11.07,9.77-18.87,9.77-9.88,0-18.31-6.21-21.61-14.93h60.29c.5-2.64.77-5.38.77-8.18,0-22.93-17.66-41.52-39.44-41.52ZM169.88,119.52c3.08-8.72,11-14.93,20.88-14.93s17.68,6.21,20.47,14.93h-41.36ZM81.82,109.87l32.43,22.93c-6.23,8.05-16.02,13.25-26.94,13.25-18.59,0-33.65-15.07-33.65-33.65s15.07-33.65,33.65-33.65c20.07,0,29.19,17.66,29.19,17.66l19.59-13.85c-10.11-16.17-28.16-26.95-48.78-26.95-31.36,0-56.79,25.43-56.79,56.79s25.43,56.79,56.79,56.79,55.65-25.43,55.65-56.79c0-.85-.02-1.69-.06-2.53h-61.09ZM498.38,55.61c-7.29,0-13.2,5.91-13.2,13.2s5.91,13.2,13.2,13.2,13.2-5.91,13.2-13.2-5.91-13.2-13.2-13.2ZM539.37,111.24c0-10.27,24.04-8.83,30.14,3.96l15.49-10.93c-7.3-10.42-18.88-18.09-32.9-18.09-23.65,0-33.83,16.42-33.83,27.01,0,32.03,47.71,17.45,47.71,30.13,0,11.26-27.04,10.04-33.34-2l-15.52,10.97c7.56,10.27,19.98,16.93,33.62,16.93,26.5,0,37.19-16.42,37.19-27.01,0-32.03-48.54-18.29-48.54-30.96ZM429.93,111.24c0-10.27,24.04-8.83,30.14,3.96l15.49-10.93c-7.3-10.42-18.88-18.09-32.9-18.09-23.65,0-33.83,16.42-33.83,27.01,0,32.03,47.71,17.45,47.71,30.13,0,11.26-27.04,10.04-33.34-2l-15.52,10.97c7.56,10.27,19.98,16.93,33.62,16.93,26.5,0,37.19-16.42,37.19-27.01,0-32.03-48.54-18.29-48.54-30.96ZM486.89,166.98h22.98v-78.57h-22.98v78.57ZM610.84,166.98h171.33l-70.93-33.64,100.12-48.96-131.23,25.76,25.79-53.3-60.8,31.22-34.28-58.86v137.78Z"/></svg>
   </div>
 </div>
 
 <header>
-  <svg class="art" viewBox="0 0 420 180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-    <path d="M0 120h420M0 128h420"/>
-    <path d="M60 120V70l40-22v94M100 48l50-14v114M150 34l60-10v136M210 24l70 6v130M280 30l60 14v116"/>
-    <path d="M60 80h40M100 60h50M150 44h60M210 36h70M280 42h60" stroke-dasharray="3 5"/>
-    <circle cx="380" cy="120" r="34"/><circle cx="380" cy="120" r="14"/>
-    <path d="M380 86v-12M380 166v-12M346 120h-12M426 120h-12M356 96l-8-8M404 144l8 8M404 96l8-8M356 144l-8 8"/>
-    <rect x="18" y="104" width="30" height="32" rx="4"/>
-  </svg>
-  <div class="wrap hero">
-    <svg class="mark" viewBox="0 0 120 150" aria-hidden="true">
-      <defs><linearGradient id="oil2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset=".55" stop-color="#f0a81a"/><stop offset="1" stop-color="#b87400"/></linearGradient></defs>
-      <path d="M60 6C86 42 106 70 106 96a46 46 0 0 1-92 0C14 70 34 42 60 6z" fill="url(#oil2)"/>
-      <path d="M38 92a24 24 0 0 0 20 26" stroke="#fff8e6" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>
-    </svg>
-    <div><h1>Rankine Asset Lubricant Finder</h1><p>Lubricant, method, stock code and store bin for every asset</p></div>
+  <svg class="turb" aria-hidden="true" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke="#ffffff" viewBox="0 0 1000 300"><rect x="10" y="143" width="980" height="14" rx="7"/><rect x="22" y="116" width="36" height="68" rx="6"/><rect x="942" y="116" width="36" height="68" rx="6"/><rect x="110.0" y="123.0" width="7" height="54.0" rx="2"/><rect x="127.5" y="120.6" width="7" height="58.8" rx="2"/><rect x="145.0" y="118.2" width="7" height="63.5" rx="2"/><rect x="162.5" y="115.9" width="7" height="68.2" rx="2"/><rect x="180.0" y="113.5" width="7" height="73.0" rx="2"/><rect x="197.5" y="111.1" width="7" height="77.8" rx="2"/><rect x="215.0" y="108.8" width="7" height="82.5" rx="2"/><rect x="232.5" y="106.4" width="7" height="87.2" rx="2"/><rect x="250.0" y="104.0" width="7" height="92.0" rx="2"/><rect x="262" y="128" width="40" height="44" rx="8"/><rect x="315.0" y="105.0" width="7" height="90.0" rx="2"/><rect x="334.4" y="101.2" width="7" height="97.5" rx="2"/><rect x="353.8" y="97.5" width="7" height="105.0" rx="2"/><rect x="373.1" y="93.8" width="7" height="112.5" rx="2"/><rect x="392.5" y="90.0" width="7" height="120.0" rx="2"/><rect x="411.9" y="86.2" width="7" height="127.5" rx="2"/><rect x="431.2" y="82.5" width="7" height="135.0" rx="2"/><rect x="450.6" y="78.8" width="7" height="142.5" rx="2"/><rect x="470.0" y="75.0" width="7" height="150.0" rx="2"/><rect x="482" y="126" width="40" height="48" rx="8"/><rect x="535.0" y="25.0" width="7" height="250.0" rx="2"/><rect x="556.7" y="33.3" width="7" height="233.3" rx="2"/><rect x="578.3" y="41.7" width="7" height="216.7" rx="2"/><rect x="600.0" y="50.0" width="7" height="200.0" rx="2"/><rect x="621.7" y="58.3" width="7" height="183.3" rx="2"/><rect x="643.3" y="66.7" width="7" height="166.7" rx="2"/><rect x="665.0" y="75.0" width="7" height="150.0" rx="2"/><rect x="672" y="120" width="26" height="60" rx="6"/><rect x="705.0" y="75.0" width="7" height="150.0" rx="2"/><rect x="726.7" y="66.7" width="7" height="166.7" rx="2"/><rect x="748.3" y="58.3" width="7" height="183.3" rx="2"/><rect x="770.0" y="50.0" width="7" height="200.0" rx="2"/><rect x="791.7" y="41.7" width="7" height="216.7" rx="2"/><rect x="813.3" y="33.3" width="7" height="233.3" rx="2"/><rect x="835.0" y="25.0" width="7" height="250.0" rx="2"/><rect x="850" y="128" width="60" height="44" rx="8"/><path d="M95 100 Q180 70 260 82 L260 218 Q180 230 95 200 Z M305 70 Q390 50 478 58 L478 242 Q390 250 305 230 Z M525 40 Q600 8 685 14 Q770 8 845 40 L845 260 Q770 292 685 286 Q600 292 525 260 Z" fill="none" stroke-width="3"/></svg>
+  <div class="wrap hero2">
+    <svg class="glogo" role="img" aria-label="Genesis" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841.89 198.43"><path fill="#ffffff" d="M362.47,86.18c-22.93,0-41.52,18.59-41.52,41.52s18.59,41.52,41.52,41.52c14.34,0,27.06-6.59,35-16.77l-16.14-11.41c-4.19,5.91-11.07,9.77-18.87,9.77-9.88,0-18.31-6.21-21.61-14.93h60.29c.5-2.64.77-5.38.77-8.18,0-22.93-17.66-41.52-39.44-41.52ZM340.75,119.52c3.08-8.72,11-14.93,20.88-14.93s17.68,6.21,20.47,14.93h-41.36ZM285.82,86.18c-11.17,0-19.17,6.04-23.4,11.78l-4.26-9.55h-18.72v78.57h22.98v-45.32c0-9.66,6.64-15.1,14.03-15.1,8.61,0,13.14,6.34,13.14,15.1v45.32h22.96v-51.51c0-17.36-10.57-29.29-26.73-29.29ZM191.61,86.18c-22.93,0-41.52,18.59-41.52,41.52s18.59,41.52,41.52,41.52c14.34,0,27.06-6.59,35-16.77l-16.14-11.41c-4.19,5.91-11.07,9.77-18.87,9.77-9.88,0-18.31-6.21-21.61-14.93h60.29c.5-2.64.77-5.38.77-8.18,0-22.93-17.66-41.52-39.44-41.52ZM169.88,119.52c3.08-8.72,11-14.93,20.88-14.93s17.68,6.21,20.47,14.93h-41.36ZM81.82,109.87l32.43,22.93c-6.23,8.05-16.02,13.25-26.94,13.25-18.59,0-33.65-15.07-33.65-33.65s15.07-33.65,33.65-33.65c20.07,0,29.19,17.66,29.19,17.66l19.59-13.85c-10.11-16.17-28.16-26.95-48.78-26.95-31.36,0-56.79,25.43-56.79,56.79s25.43,56.79,56.79,56.79,55.65-25.43,55.65-56.79c0-.85-.02-1.69-.06-2.53h-61.09ZM498.38,55.61c-7.29,0-13.2,5.91-13.2,13.2s5.91,13.2,13.2,13.2,13.2-5.91,13.2-13.2-5.91-13.2-13.2-13.2ZM539.37,111.24c0-10.27,24.04-8.83,30.14,3.96l15.49-10.93c-7.3-10.42-18.88-18.09-32.9-18.09-23.65,0-33.83,16.42-33.83,27.01,0,32.03,47.71,17.45,47.71,30.13,0,11.26-27.04,10.04-33.34-2l-15.52,10.97c7.56,10.27,19.98,16.93,33.62,16.93,26.5,0,37.19-16.42,37.19-27.01,0-32.03-48.54-18.29-48.54-30.96ZM429.93,111.24c0-10.27,24.04-8.83,30.14,3.96l15.49-10.93c-7.3-10.42-18.88-18.09-32.9-18.09-23.65,0-33.83,16.42-33.83,27.01,0,32.03,47.71,17.45,47.71,30.13,0,11.26-27.04,10.04-33.34-2l-15.52,10.97c7.56,10.27,19.98,16.93,33.62,16.93,26.5,0,37.19-16.42,37.19-27.01,0-32.03-48.54-18.29-48.54-30.96ZM486.89,166.98h22.98v-78.57h-22.98v78.57ZM610.84,166.98h171.33l-70.93-33.64,100.12-48.96-131.23,25.76,25.79-53.3-60.8,31.22-34.28-58.86v137.78Z"/></svg>
+    <h1 class="brandcaps">Asset Lubricant Finder</h1>
+    <p>Rankine units · lubricant, method, stock code and store bin</p>
   </div>
 </header>
 <div class="bar"><div class="wrap">
@@ -255,7 +255,7 @@ function runLubes(raw){
 function startScreen(){
   $('#msg').innerHTML='';
   const ex=['Seal oil pump','Feed pump','Conveyor','Turning gear','Crane','Fan'];
-  $('#out').innerHTML='<section class="start"><h2>What are you working on?</h2><p>Type the asset name, a part, a lubricant, a manufacturer or a stock code. Results show the lubricant, method, stock code and store bin for every lube point. Tap a stock code to copy it.</p>'
+  $('#out').innerHTML='<section class="start"><h2 class="brandcaps">What are you working on?</h2><p>Type the asset name, a part, a lubricant, a manufacturer or a stock code. Results show the lubricant, method, stock code and store bin for every lube point. Tap a stock code to copy it.</p>'
    +'<div class="chips">'+ex.map(x=>'<button class="chip" data-ex="'+x+'">'+x+'</button>').join('')+'</div>'
    +'<div class="stats"><div class="stat"><b>'+EQ.length+'</b><span>assets</span></div><div class="stat"><b>'+nPts+'</b><span>lube points</span></div><div class="stat"><b>'+nLu+'</b><span>lubricants</span></div></div>'
    +'<div class="k">Lubricant colour key</div><div class="key">'+Object.keys(CN).map(k=>'<span><span class="tag '+k+'" style="padding:4px"><i class="sw"></i></span>'+CN[k]+'</span>').join('')+'</div></section>';
