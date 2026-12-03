@@ -138,6 +138,7 @@ details[open] .chev{transform:rotate(180deg)}
 .hero2 p{margin:0;font-weight:700;font-size:15px}
 .start h2{color:#472d3e}
 .sp .glogo{height:34px;margin-top:6px;opacity:0;animation:fade .7s ease 2s forwards}
+.hint{margin:28px 8px;text-align:center;color:var(--mute);font-size:16px}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 @media (max-width:640px){
  .art{width:300px;opacity:.12}
@@ -184,7 +185,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 <div class="bar"><div class="wrap">
   <div class="sbox">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search assets, e.g. seal oil pump" autocomplete="off" aria-label="Search">
+    <input id="q" type="search" placeholder="Search, e.g. seal oil pump" autocomplete="off" aria-label="Search">
   </div>
   <div class="seg" role="group" aria-label="Search by"><button id="mEq" aria-pressed="true">Assets</button><button id="mLu" aria-pressed="false">Lubricants</button></div>
 </div></div>
@@ -197,7 +198,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 const $=s=>document.querySelector(s);
 /* splash: about 1.5 s, tap to skip, instant with reduced motion */
 const sp=$('#splash');let spDone=false;
-function hideSplash(){if(spDone)return;spDone=true;sp.classList.add('gone');setTimeout(()=>sp.remove(),500);if(innerWidth>640)$('#q').focus()}
+function hideSplash(){if(spDone)return;spDone=true;sp.classList.add('gone');setTimeout(()=>sp.remove(),500);$('#q').focus()}
 sp.addEventListener('click',hideSplash);
 setTimeout(hideSplash,matchMedia('(prefers-reduced-motion: reduce)').matches?400:3400);
 
@@ -254,11 +255,7 @@ function runLubes(raw){
 }
 function startScreen(){
   $('#msg').innerHTML='';
-  const ex=['Seal oil pump','Feed pump','Conveyor','Turning gear','Crane','Fan'];
-  $('#out').innerHTML='<section class="start"><h2 class="brandcaps">What are you working on?</h2><p>Type the asset name, a part, a lubricant, a manufacturer or a stock code. Results show the lubricant, method, stock code and store bin for every lube point. Tap a stock code to copy it.</p>'
-   +'<div class="chips">'+ex.map(x=>'<button class="chip" data-ex="'+x+'">'+x+'</button>').join('')+'</div>'
-   +'<div class="stats"><div class="stat"><b>'+EQ.length+'</b><span>assets</span></div><div class="stat"><b>'+nPts+'</b><span>lube points</span></div><div class="stat"><b>'+nLu+'</b><span>lubricants</span></div></div>'
-   +'<div class="k">Lubricant colour key</div><div class="key">'+Object.keys(CN).map(k=>'<span><span class="tag '+k+'" style="padding:4px"><i class="sw"></i></span>'+CN[k]+'</span>').join('')+'</div></section>';
+  $('#out').innerHTML='<p class="hint">Search by asset, component, lubricant or stock code.</p>';
 }
 let lim=20,mode='eq';
 function run(){
@@ -269,7 +266,7 @@ function run(){
   $('#msg').innerHTML='<span>'+(r.list.length?(r.fuzzy?'No exact match — closest results':r.list.length+' asset'+(r.list.length>1?'s':'')):'Nothing found — try fewer or different words')+'</span>';
   $('#out').innerHTML=r.list.slice(0,lim).map(e=>card(e,r.toks)).join('')+(r.list.length>lim?'<button class="more" id="more">Show '+(r.list.length-lim)+' more</button>':'');
 }
-function setMode(m){mode=m;$('#mEq').setAttribute('aria-pressed',m=='eq');$('#mLu').setAttribute('aria-pressed',m=='lu');$('#q').placeholder=m=='eq'?'Search assets, e.g. seal oil pump':'Search lubricants, e.g. XHP 222';run()}
+function setMode(m){mode=m;$('#mEq').setAttribute('aria-pressed',m=='eq');$('#mLu').setAttribute('aria-pressed',m=='lu');$('#q').placeholder=m=='eq'?'Search, e.g. seal oil pump':'Lubricant, e.g. XHP 222';run()}
 $('#mEq').addEventListener('click',()=>{$('#q').value='';setMode('eq');$('#q').focus()});
 $('#mLu').addEventListener('click',()=>{$('#q').value='';setMode('lu');$('#q').focus()});
 let t;$('#q').addEventListener('input',()=>{lim=20;clearTimeout(t);t=setTimeout(run,100)});
