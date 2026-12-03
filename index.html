@@ -29,11 +29,11 @@ html[data-skin=white]{--top:#fff;--top2:#fff;--topink:#101820;--topsub:#55616d;-
 .sp{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:24px}
 .drop{width:min(34vw,150px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,168,26,.35))}
 .drop .shell{fill:var(--drop0)}
-.drop .lvl{transform:translateY(100%);animation:fill 1.05s cubic-bezier(.3,.7,.2,1) .15s forwards}
+.drop .lvl{transform:translateY(100%);animation:fill 2.2s cubic-bezier(.45,.05,.25,1) .25s forwards}
 .drop .wave{animation:wave 1.2s linear infinite}
-.drop .shine{opacity:0;animation:fade .4s ease .9s forwards}
-.sp h1{font-size:clamp(32px,9vw,48px);opacity:0;transform:translateY(8px);animation:rise .5s ease .55s forwards}
-.sp p{margin:-12px 0 0;color:var(--topsub);font-size:14px;opacity:0;animation:fade .5s ease .8s forwards}
+.drop .shine{opacity:0;animation:fade .6s ease 2.1s forwards}
+.sp h1{font-size:clamp(32px,9vw,48px);opacity:0;transform:translateY(8px);animation:rise .7s ease 1.2s forwards}
+.sp p{margin:-12px 0 0;color:var(--topsub);font-size:14px;opacity:0;animation:fade .7s ease 1.7s forwards}
 @keyframes fill{to{transform:translateY(0)}}
 @keyframes wave{to{transform:translateX(-60px)}}
 @keyframes fade{to{opacity:1}}
@@ -137,7 +137,7 @@ details[open] .chev{transform:rotate(180deg)}
 .hero2 h1{font-size:clamp(28px,6.4vw,44px)}
 .hero2 p{margin:0;font-weight:700;font-size:15px}
 .start h2{color:#472d3e}
-.sp .glogo{height:34px;margin-top:6px;opacity:0;animation:fade .5s ease .9s forwards}
+.sp .glogo{height:34px;margin-top:6px;opacity:0;animation:fade .7s ease 2s forwards}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 @media (max-width:640px){
  .art{width:300px;opacity:.12}
@@ -146,7 +146,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 }
 @media (prefers-reduced-motion:reduce){
  .chev,#splash{transition:none}
- .drop .lvl,.drop .shine,.sp h1,.sp p{animation:none;transform:none;opacity:1}
+ .drop .lvl,.drop .shine,.sp h1,.sp p,.sp .glogo{animation:none;transform:none;opacity:1}
  .drop .wave{animation:none}
 }
 </style>
@@ -199,7 +199,7 @@ const $=s=>document.querySelector(s);
 const sp=$('#splash');let spDone=false;
 function hideSplash(){if(spDone)return;spDone=true;sp.classList.add('gone');setTimeout(()=>sp.remove(),500);if(innerWidth>640)$('#q').focus()}
 sp.addEventListener('click',hideSplash);
-setTimeout(hideSplash,matchMedia('(prefers-reduced-motion: reduce)').matches?400:1600);
+setTimeout(hideSplash,matchMedia('(prefers-reduced-motion: reduce)').matches?400:3400);
 
 const D=JSON.parse(document.getElementById('data').textContent),SYS=D.sys,LUBE=D.lube,CAT=D.cat,EQ=D.eq;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
